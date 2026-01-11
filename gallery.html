@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="View our gallery of completed plumbing projects. Professional work by Bigben Plumbing in Anambra State.">
+    <title>Gallery - Bigben Plumbing | Our Plumbing Projects</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Single Video Section Styles */
+        .single-video-section {
+            padding: 60px 0;
+        }
+        
+        .video-with-text {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .video-with-text.reverse {
+            flex-direction: row-reverse;
+        }
+        
+        .video-container {
+            position: relative;
+            flex: 1;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .service-video {
+            width: 100%;
+            display: block;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+        
+        .video-container:hover .service-video {
+            transform: scale(1.02);
+        }
+        
+        .play-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 1;
+        }
+        
+        .play-overlay i {
+            font-size: 60px;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .play-overlay:hover {
+            background: rgba(0,0,0,0.1);
+        }
+        
+        .play-overlay:hover i {
+            transform: scale(1.1);
+        }
+        
+        .video-text {
+            flex: 1;
+            padding: 20px;
+        }
+        
+        .video-text h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+        
+        .video-text p {
+            color: #555;
+            margin-bottom: 25px;
+            line-height: 1.7;
+            font-size: 1.1rem;
+        }
+        
+        @media (max-width: 992px) {
+            .video-with-text {
+                flex-direction: column;
+                gap: 30px;
+            }
+            
+            .video-container, .video-text {
+                width: 100%;
+                max-width: 600px;
+                margin: 0 auto;
+            }
+            
+            .video-text {
+                text-align: center;
+                padding: 0 10px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .single-video-section {
+                padding: 40px 0;
+            }
+            
+            .video-text h2 {
+                font-size: 1.7rem;
+                margin-bottom: 15px;
+            }
+            
+            .video-text p {
+                font-size: 1rem;
+                margin-bottom: 20px;
+            }
+            
+            .play-overlay i {
+                font-size: 50px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .video-slider {
+                border-radius: 0;
+            }
+            
+            .slider-arrow {
+                font-size: 1.5rem;
+                padding: 10px;
+            }
+            
+            .video-caption {
+                font-size: 1rem;
+                padding: 10px;
+            }
+        }
+        
+        /* Lightbox Styles */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .lightbox.active {
+            display: flex;
+            opacity: 1;
+        }
+        
+        .lightbox-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+        }
+        
+        .lightbox-img {
+            max-width: 100%;
+            max-height: 80vh;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .lightbox-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: white;
+            font-size: 30px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            outline: none;
+        }
+        
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+            transform: translateY(-50%);
+        }
+        
+        .lightbox-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s ease;
+        }
+        
+        .lightbox-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .lightbox-caption {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: white;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 0 0 8px 8px;
+        }
+    </style>
+    <style>
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .gallery-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            aspect-ratio: 4/3;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.05);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            padding: 20px;
+            color: white;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+        
+        .gallery-title {
+            margin: 0 0 5px;
+            font-size: 1.1rem;
+        }
+        
+        .gallery-desc {
+            margin: 0;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        @media (max-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <nav class="nav-container">
+                <a href="index.html" class="logo">Bigben <span>Plumbing</span></a>
+                
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="gallery.html" class="active">Gallery</a></li>
+                    <li><a href="contact.html" class="btn btn-primary">Contact Us</a></li>
+                </ul>
+                
+                <div class="hamburger">
+                    <div class="line"></div>
+                    <div class="line"></div>
+                    <div class="line"></div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Our Gallery</h1>
+            <p>View our completed projects and plumbing work</p>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Work Showcase</h2>
+                <p>Professional plumbing solutions for residential and commercial properties</p>
+            </div>
+            
+            <div class="gallery-filters">
+                <button class="filter-btn active" data-filter="all">All Projects</button>
+                <button class="filter-btn" data-filter="installation">Installations</button>
+                <button class="filter-btn" data-filter="repair">Repairs</button>
+                <button class="filter-btn" data-filter="maintenance">Maintenance</button>
+            </div>
+            
+            <div class="gallery-grid">
+                <!-- Toilet Installation -->
+                <div class="gallery-item" data-category="installation" onclick="openLightbox('images/gallery/toilet-installation.jpg', 'Toilet Installation', 'Professional toilet installation services')">
+                    <img src="images/gallery/toilet-installation.jpg" alt="Toilet Installation" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title">Toilet Installation</h3>
+                        <p class="gallery-desc">Professional toilet installation services</p>
+                    </div>
+                </div>
+                
+                <!-- Water Heater Installation -->
+                <div class="gallery-item" data-category="installation" onclick="openLightbox('images/gallery/water-heater-instaliation.jpg', 'Water Heater Installation', 'Professional water heater setup and installation')">
+                    <img src="images/gallery/water-heater-instaliation.jpg" alt="Water Heater Installation" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title">Water Heater</h3>
+                        <p class="gallery-desc">Professional installation and setup</p>
+                    </div>
+                </div>
+                
+                <!-- Sink Installation -->
+                <div class="gallery-item" data-category="installation" onclick="openLightbox('images/gallery/sink-installation.jpg', 'Sink Installation', 'Modern sink and faucet installation')">
+                    <img src="images/gallery/sink-installation.jpg" alt="Sink Installation" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title">Sink Installation</h3>
+                        <p class="gallery-desc">Modern sink and faucet setup</p>
+                    </div>
+                </div>
+                
+                <!-- Complete Toilet -->
+                <div class="gallery-item" data-category="installation" onclick="openLightbox('images/gallery/complete-toilet.jpeg', 'Complete Toilet Setup', 'Full bathroom toilet installation')">
+                    <img src="images/gallery/complete-toilet.jpeg" alt="Complete Toilet Setup" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title">Complete Toilet</h3>
+                        <p class="gallery-desc">Full bathroom setup and installation</p>
+                    </div>
+                </div>
+                
+                <!-- Pipe Repair -->
+                <div class="gallery-item" data-category="repair" onclick="openLightbox('images/gallery/Pipe Repair.jpeg', 'Pipe Repair', 'Professional pipe repair services')">
+                    <img src="images/gallery/Pipe Repair.jpeg" alt="Pipe Repair" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title">Pipe Repair</h3>
+                        <p class="gallery-desc">Professional pipe repair and maintenance</p>
+                    </div>
+                </div>
+                
+                <!-- Outdoor Plumbing -->
+                <div class="gallery-item" data-category="installation" onclick="openLightbox('images/gallery/Outdoor Plumbing.jpeg', 'Outdoor Plumbing', 'Outdoor plumbing solutions')">
+                    <img src="images/gallery/Outdoor Plumbing.jpeg" alt="Outdoor Plumbing" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title">Outdoor Plumbing</h3>
+                        <p class="gallery-desc">Professional outdoor plumbing solutions</p>
+                    </div>
+                </div>
+                
+                <!-- Overhead Tank Piping -->
+                <div class="gallery-item" data-category="installation" onclick="openLightbox('images/gallery/Overhead-tank-piping .jpeg', 'Overhead Tank Piping', 'Professional overhead tank installation')">
+                    <img src="images/gallery/Overhead-tank-piping .jpeg" alt="Overhead Tank Piping" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title">Tank Piping</h3>
+                        <p class="gallery-desc">Overhead tank installation and piping</p>
+                    </div>
+                </div>
+                
+                <!-- Sewer Maintenance -->
+                <div class="gallery-item" data-category="maintenance" onclick="openLightbox('images/gallery/sewer-maintenance.jpg', 'Sewer Maintenance', 'Professional sewer line maintenance')">
+                    <img src="images/gallery/sewer-maintenance.jpg" alt="Sewer Maintenance" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title">Sewer Maintenance</h3>
+                        <p class="gallery-desc">Sewer line inspection and cleaning</p>
+                    </div>
+                </div>
+                
+                <!-- Drain Cleaning -->
+                <div class="gallery-item" data-category="maintenance" onclick="openLightbox('images/gallery/drain-cleaning.jpg', 'Drain Cleaning', 'Professional drain cleaning services')">
+                    <img src="images/gallery/drain-cleaning.jpg" alt="Drain Cleaning" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title">Drain Cleaning</h3>
+                        <p class="gallery-desc">Professional drain unclogging service</p>
+                    </div>
+                </div>
+                
+                <!-- Emergency Repair -->
+                <div class="gallery-item" data-category="repair" onclick="openLightbox('images/gallery/emergency-repair.jpg', 'Emergency Repair', '24/7 emergency plumbing services')">
+                    <img src="images/gallery/emergency-repair.jpg" alt="Emergency Repair" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title">Emergency Repair</h3>
+                        <p class="gallery-desc">24/7 emergency plumbing services</p>
+                    </div>
+                </div>
+                
+                <!-- Additional Images -->
+                <div class="gallery-item" data-category="installation" onclick="openLightbox('images/gallery/inside-bathroom-toilet.jpeg', 'Bathroom Toilet', 'Indoor bathroom toilet installation')">
+                    <img src="images/gallery/inside-bathroom-toilet.jpeg" alt="Bathroom Toilet" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title">Bathroom Toilet</h3>
+                        <p class="gallery-desc">Indoor bathroom toilet installation</p>
+                    </div>
+                </div>
+                
+                <!-- Outdoor Piping (Fixed path) -->
+                <div class="gallery-item" data-category="installation" onclick="openLightbox('images/gallery/outside%20piping.jpg', 'Outdoor Piping', 'Professional outdoor piping solutions')">
+                    <img src="images/gallery/outside piping.jpg" alt="Outdoor Piping" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title">Outdoor Piping</h3>
+                        <p class="gallery-desc">Professional outdoor plumbing work</p>
+                    </div>
+                </div>
+                
+                <!-- Swimming Pool Piping -->
+                <div class="gallery-item" data-category="installation" onclick="openLightbox('images/gallery/swimming-pool-piping.jfif', 'Swimming Pool Piping', 'Professional pool plumbing installation')">
+                    <img src="images/gallery/swimming-pool-piping.jfif" alt="Swimming Pool Piping" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title">Pool Piping</h3>
+                        <p class="gallery-desc">Swimming pool plumbing installation</p>
+                    </div>
+                </div>
+                
+                <!-- Swimming Pool Installation -->
+                <div class="gallery-item" data-category="installation" onclick="openLightbox('images/gallery/swimming-pool.jfif', 'Swimming Pool Plumbing', 'Complete pool plumbing solutions')">
+                    <img src="images/gallery/swimming-pool.jfif" alt="Swimming Pool Plumbing" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title">Pool Plumbing</h3>
+                        <p class="gallery-desc">Complete pool plumbing solutions</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="installation" onclick="openLightbox('images/gallery/outside-toilet-piping.jpeg', 'Toilet Piping', 'Professional toilet piping installation')">
+                    <img src="images/gallery/outside-toilet-piping.jpeg" alt="Toilet Piping" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title">Toilet Piping</h3>
+                        <p class="gallery-desc">Professional toilet pipe installation</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="installation" onclick="openLightbox('images/gallery/toilet.jpeg', 'Toilet Fixture', 'High-quality toilet fixture installation')">
+                    <img src="images/gallery/toilet.jpeg" alt="Toilet Fixture" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title">Toilet Fixture</h3>
+                        <p class="gallery-desc">Quality toilet installation</p>
+                    </div>
+                </div>
+                
+                <!-- Borehole Installation -->
+                <div class="gallery-item" data-category="installation" onclick="openLightbox('images/gallery/borehole.jpeg', 'Borehole Installation', 'Professional borehole drilling and installation')">
+                    <img src="images/gallery/borehole.jpeg" alt="Borehole Installation" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title">Borehole</h3>
+                        <p class="gallery-desc">Professional borehole drilling and installation</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quality Repairs Video Section -->
+    <section class="single-video-section section-padding" style="background-color: #f8f9fa;">
+        <div class="container">
+            <div class="video-with-text">
+                <div class="video-container">
+                    <video class="service-video" muted loop playsinline onclick="openVideoInLightbox('videos/Quality-Repair.mp4', 'Quality Repairs')">
+                        <source src="videos/Quality-Repair.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <div class="play-overlay">
+                        <i class="fas fa-play"></i>
+                    </div>
+                </div>
+                <div class="video-text">
+                    <h2>Quality Repairs</h2>
+                    <p>See our repair process in action. We provide top-notch repair services to fix all your plumbing issues efficiently and effectively.</p>
+                    <a href="contact.html" class="btn btn-primary">Schedule a Repair</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Maintenance Service Video Section -->
+    <section class="single-video-section section-padding">
+        <div class="container">
+            <div class="video-with-text reverse">
+                <div class="video-container">
+                    <video class="service-video" muted loop playsinline onclick="openVideoInLightbox('videos/Maintaince-Service.mp4', 'Maintenance Service')">
+                        <source src="videos/Maintaince-Service.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <div class="play-overlay">
+                        <i class="fas fa-play"></i>
+                    </div>
+                </div>
+                <div class="video-text">
+                    <h2>Maintenance Service</h2>
+                    <p>Regular maintenance for your plumbing system to prevent costly repairs. Our experts ensure your plumbing stays in top condition year-round.</p>
+                    <a href="contact.html" class="btn btn-primary">Book Maintenance</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Start Your Project?</h2>
+                <p>Contact us today for professional plumbing services in Anambra State.</p>
+                <div class="cta-buttons">
+                    <a href="contact.html" class="btn btn-primary">Get a Free Quote</a>
+                    <a href="tel:08148072828" class="btn btn-secondary"><i class="fas fa-phone"></i> Call Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Bigben Plumbing</h3>
+                    <p>Professional plumbing services in Anambra State. We provide reliable and affordable solutions for all your plumbing needs.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Our Services</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Our Services</h4>
+                    <ul>
+                        <li><a href="services.html#installation">Installation</a></li>
+                        <li><a href="services.html#repair">Repair & Maintenance</a></li>
+                        <li><a href="services.html#emergency">Emergency Services</a></li>
+                        <li><a href="services.html#drainage">Drainage Solutions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Contact Info</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> Ifiteani Villa, Christian Emeh Compound, Agulu, Anambra State, Nigeria</li>
+                        <li><i class="fas fa-phone"></i> <a href="tel:08148072828">08148072828</a></li>
+                        <li><i class="fas fa-envelope"></i> <a href="mailto:emehchinaza21@gmail.com">emehchinaza21@gmail.com</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="current-year">2024</span> Bigben Plumbing. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <a href="#" class="back-to-top"><i class="fas fa-arrow-up"></i></a>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+    <script src="js/menu.js"></script>
+    <!-- Lightbox HTML -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+        <div class="lightbox-content">
+            <div class="lightbox-nav">
+                <button class="lightbox-btn" onclick="changeImage(-1)">❮</button>
+                <button class="lightbox-btn" onclick="changeImage(1)">❯</button>
+            </div>
+            <img id="lightbox-img" class="lightbox-img" src="" alt="">
+            <div class="lightbox-caption">
+                <h3 id="lightbox-title"></h3>
+                <p id="lightbox-desc"></p>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        /* Video Gallery Styles */
+        .video-gallery-section {
+            background-color: var(--light-gray);
+            padding: 60px 0;
+        }
+        
+        .video-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .video-gallery-item {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .video-gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .video-thumbnail {
+            position: relative;
+            padding-top: 56.25%; /* 16:9 Aspect Ratio */
+            background: #000;
+        }
+        
+        .video-thumbnail video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+        
+        .video-gallery-item:hover .video-thumbnail video {
+            opacity: 1;
+        }
+        
+        .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-color);
+            font-size: 24px;
+            transition: all 0.3s ease;
+        }
+        
+        .video-gallery-item:hover .play-button {
+            background: var(--accent-color);
+            color: white;
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+        
+        .video-gallery-item h3 {
+            padding: 20px 20px 5px;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+        
+        .video-gallery-item p {
+            padding: 0 20px 20px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        /* Video Lightbox */
+        .video-lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .video-lightbox.active {
+            display: flex;
+            opacity: 1;
+        }
+        
+        .video-lightbox-content {
+            position: relative;
+            width: 80%;
+            max-width: 1000px;
+            background: #000;
+            border-radius: 8px;
+            overflow: hidden;
+            padding: 20px;
+        }
+        
+        .close-video {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            color: white;
+            font-size: 30px;
+            cursor: pointer;
+            z-index: 10;
+        }
+        
+        .video-lightbox video {
+            width: 100%;
+            border-radius: 4px;
+        }
+        
+        #videoTitle {
+            color: white;
+            text-align: center;
+            margin-top: 15px;
+        }
+        
+        @media (max-width: 768px) {
+            .video-gallery {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .video-lightbox-content {
+                width: 95%;
+                padding: 10px;
+            }
+        }
+    </style>
+    
+    <!-- Video Lightbox -->
+    <div id="videoLightbox" class="video-lightbox" onclick="closeVideoLightbox()">
+        <div class="video-lightbox-content" onclick="event.stopPropagation()">
+            <span class="close-video" onclick="closeVideoLightbox()">&times;</span>
+            <video id="lightboxVideo" controls autoplay>
+                Your browser does not support the video tag.
+            </video>
+            <h3 id="videoTitle"></h3>
+        </div>
+    </div>
+
+    <script>
+        // Video Play Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Open video in lightbox
+            window.openVideoInLightbox = function(videoSrc, title) {
+                const lightbox = document.getElementById('videoLightbox');
+                const video = document.getElementById('lightboxVideo');
+                const videoTitle = document.getElementById('videoTitle');
+                
+                // Set video source and title
+                video.src = videoSrc;
+                videoTitle.textContent = title;
+                
+                // Show lightbox
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden';
+                
+                // Play video when lightbox opens
+                const playPromise = video.play();
+                if (playPromise !== undefined) {
+                    playPromise.catch(error => {
+                        console.log('Autoplay prevented, showing controls');
+                        video.controls = true;
+                    });
+                }
+            };
+            
+            // Close video lightbox
+            window.closeVideoLightbox = function() {
+                const lightbox = document.getElementById('videoLightbox');
+                const video = document.getElementById('lightboxVideo');
+                
+                video.pause();
+                lightbox.classList.remove('active');
+                document.body.style.overflow = '';
+                video.controls = false;
+            };
+            
+            // Close lightbox with Escape key
+            document.addEventListener('keydown', function(event) {
+                if (event.key === 'Escape') {
+                    closeVideoLightbox();
+                }
+            });
+            
+            // Add click event to all play buttons
+            document.querySelectorAll('.play-overlay').forEach(overlay => {
+                const video = overlay.parentElement.querySelector('video');
+                
+                overlay.addEventListener('click', function() {
+                    if (video.paused) {
+                        video.play();
+                        this.style.opacity = '0';
+                        this.style.pointerEvents = 'none';
+                    } else {
+                        video.pause();
+                        this.style.opacity = '1';
+                        this.style.pointerEvents = 'auto';
+                    }
+                });
+                
+                video.addEventListener('pause', function() {
+                    overlay.style.opacity = '1';
+                    overlay.style.pointerEvents = 'auto';
+                });
+                
+                video.addEventListener('ended', function() {
+                    overlay.style.opacity = '1';
+                    overlay.style.pointerEvents = 'auto';
+                    video.currentTime = 0;
+                });
+            });
+        });
+        let currentVideoIndex = 0;
+        const videoSlides = document.querySelectorAll('.video-slide');
+        const dots = document.querySelectorAll('.dot');
+        let slideInterval;
+        const slideDuration = 6000; // 6 seconds
+        
+        // Initialize the slider
+        function initVideoSlider() {
+            // Start with the first video playing
+            playCurrentVideo();
+            // Start autoplay
+            startAutoPlay();
+            
+            // Pause autoplay when hovering over the slider
+            const slider = document.querySelector('.video-slider');
+            if (slider) {
+                slider.addEventListener('mouseenter', pauseAutoPlay);
+                slider.addEventListener('mouseleave', startAutoPlay);
+            }
+        }
+        
+        // Change to a specific video
+        function goToVideo(index) {
+            // Stop current video
+            const currentVideo = videoSlides[currentVideoIndex].querySelector('video');
+            if (currentVideo) {
+                currentVideo.pause();
+                currentVideo.currentTime = 0;
+            }
+            
+            // Update active states
+            videoSlides[currentVideoIndex].classList.remove('active');
+            dots[currentVideoIndex].classList.remove('active');
+            
+            // Update current index
+            currentVideoIndex = (index + videoSlides.length) % videoSlides.length;
+            
+            // Update active states
+            videoSlides[currentVideoIndex].classList.add('active');
+            dots[currentVideoIndex].classList.add('active');
+            
+            // Play the new video
+            playCurrentVideo();
+            
+            // Reset autoplay timer
+            resetAutoPlay();
+        }
+        
+        // Change to next/previous video
+        function changeVideo(direction) {
+            goToVideo(currentVideoIndex + direction);
+        }
+        
+        // Play the current video
+        function playCurrentVideo() {
+            const currentVideo = videoSlides[currentVideoIndex].querySelector('video');
+            if (currentVideo) {
+                currentVideo.play().catch(e => console.log('Autoplay prevented:', e));
+            }
+        }
+        
+        // Autoplay functions
+        function startAutoPlay() {
+            slideInterval = setInterval(() => {
+                changeVideo(1);
+            }, slideDuration);
+        }
+        
+        function pauseAutoPlay() {
+            clearInterval(slideInterval);
+        }
+        
+        function resetAutoPlay() {
+            pauseAutoPlay();
+            startAutoPlay();
+        }
+        
+        // Initialize the slider when the page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            initVideoSlider();
+        });
+        
+        // Gallery Filtering
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    // Add active class to clicked button
+                    button.classList.add('active');
+                    
+                    const filterValue = button.getAttribute('data-filter');
+                    
+                    galleryItems.forEach(item => {
+                        if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // Update current year in footer
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+            
+            // Close lightbox when clicking outside the image
+            document.getElementById('lightbox').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeLightbox();
+                }
+            });
+            
+            // Close lightbox with Escape key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeLightbox();
+                } else if (e.key === 'ArrowLeft') {
+                    changeImage(-1);
+                } else if (e.key === 'ArrowRight') {
+                    changeImage(1);
+                }
+            });
+        });
+        
+        // Lightbox functionality
+        let currentImageIndex = 0;
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxTitle = document.getElementById('lightbox-title');
+        const lightboxDesc = document.getElementById('lightbox-desc');
+        
+        function openLightbox(src, title, description, index = -1) {
+            if (index >= 0) {
+                currentImageIndex = index;
+            } else {
+                // Find the index of the clicked image
+                const items = Array.from(galleryItems);
+                const item = document.querySelector(`[onclick*="${src}"]`);
+                currentImageIndex = items.findIndex(el => el === item);
+            }
+            
+            updateLightboxContent();
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        
+        function changeImage(direction) {
+            currentImageIndex += direction;
+            
+            // Wrap around if at the beginning or end
+            if (currentImageIndex < 0) {
+                currentImageIndex = galleryItems.length - 1;
+            } else if (currentImageIndex >= galleryItems.length) {
+                currentImageIndex = 0;
+            }
+            
+            updateLightboxContent();
+        }
+        
+        function updateLightboxContent() {
+            const currentItem = galleryItems[currentImageIndex];
+            if (!currentItem) return;
+            
+            const img = currentItem.querySelector('img');
+            const title = currentItem.querySelector('.gallery-title').textContent;
+            const desc = currentItem.querySelector('.gallery-desc').textContent;
+            
+            lightboxImg.src = img.src;
+            lightboxImg.alt = img.alt;
+            lightboxTitle.textContent = title;
+            lightboxDesc.textContent = desc;
+        }
+    </script>
+</body>
+</html>
